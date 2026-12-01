@@ -1,0 +1,328 @@
+/*
+ * 앵무도사 공개 문서 페이지 스타일 (#19).
+ *
+ * 전제: 심사자·이용자가 **로그인 없이 휴대폰에서** 읽는다. 그래서
+ *   - 자바스크립트·웹폰트·외부 요청이 하나도 없다(오프라인·저사양·차단 환경에서도 열린다).
+ *   - 본문 17px / 행간 1.75 / 한 줄 최대 ~40자 — 한국어 장문 약관 기준.
+ *   - 명도 대비는 WCAG AA(본문 4.5:1) 이상. 다크 모드도 같은 기준으로 따로 잡는다.
+ *   - 터치 목표는 44px 이상(내비게이션·링크).
+ */
+
+:root {
+  --bg: #fdf9f1;
+  --surface: #ffffff;
+  --text: #1f1c17;
+  --muted: #55504a;
+  --line: #ddd5c7;
+  --accent: #6b4b16;
+  --tbd-bg: #fff2c2;
+  --tbd-line: #8a6d00;
+  --warn-bg: #fff4e5;
+  --warn-line: #9a5b00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171512;
+    --surface: #211e1a;
+    --text: #f2ede4;
+    --muted: #c8c0b4;
+    --line: #453f37;
+    --accent: #f0c477;
+    --tbd-bg: #4a3a05;
+    --tbd-line: #f0c477;
+    --warn-bg: #3a2a12;
+    --warn-line: #f0b069;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    'Malgun Gothic', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--surface);
+  color: var(--text);
+  padding: 12px 16px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.site-header,
+.doc,
+.site-footer,
+.notice {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.site-header {
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+
+.site-name {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.site-name a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header nav a {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  color: var(--accent);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-header nav a[aria-current='page'] {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* 확정 전 안내 — 이 사이트가 확정 정책이 아님을 첫 화면에서 알린다. */
+.notice {
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+.notice > div {
+  background: var(--warn-bg);
+  border: 2px solid var(--warn-line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.notice p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.notice p + p {
+  margin-top: 8px;
+}
+
+.doc {
+  padding-top: 8px;
+  padding-bottom: 40px;
+}
+
+h1 {
+  font-size: 26px;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+  margin: 24px 0 16px;
+}
+
+h2 {
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 36px 0 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 17.5px;
+  margin: 24px 0 8px;
+}
+
+p {
+  margin: 12px 0;
+}
+
+ul,
+ol {
+  margin: 12px 0;
+  padding-left: 22px;
+}
+
+li {
+  margin: 6px 0;
+}
+
+li > ul,
+li > ol {
+  margin: 6px 0;
+}
+
+blockquote {
+  margin: 16px 0;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+blockquote p {
+  margin: 0;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* 확정되지 않은 값. 배경색만으로 구분하지 않도록 테두리와 기호를 함께 준다. */
+mark.tbd {
+  background: var(--tbd-bg);
+  color: var(--text);
+  border: 1px dashed var(--tbd-line);
+  border-radius: 5px;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 30rem;
+  font-size: 15px;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  /* 본문의 anywhere 를 되돌린다 — 좁은 칸에서 '구분' 같은 두 글자가 세로로 쪼개졌다.
+     표는 이미 가로로 스크롤되므로 단어를 깨지 않아도 읽을 수 있다. */
+  overflow-wrap: normal;
+}
+
+th {
+  font-weight: 700;
+  background: var(--bg);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.doc-list {
+  list-style: none;
+  padding: 0;
+}
+
+.doc-list li {
+  margin: 12px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.doc-list a {
+  display: block;
+  padding: 16px 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.doc-list a:hover,
+.doc-list a:focus-visible {
+  text-decoration: underline;
+}
+
+.doc-list .sub {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  padding-bottom: 48px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.site-footer p {
+  margin: 6px 0;
+}
+
+.build-note {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+@media (min-width: 40rem) {
+  body {
+    font-size: 17.5px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}

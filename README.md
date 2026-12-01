@@ -1,6 +1,6 @@
 # 앵무도사 공개 문서 (게시 전용)
 
-앱스토어 심사자와 이용자가 로그인 없이 여는 정책·지원 페이지입니다. `public/` 폴더를 Cloudflare Pages 로 게시합니다.
+앱스토어 심사자와 이용자가 로그인 없이 여는 정책·지원 페이지입니다. `public/` 폴더를 Cloudflare 로 게시합니다.
 
 게시 주소: **https://angmudosa.exiteam.app**
 
@@ -31,22 +31,28 @@ node sync.mjs <앱 레포 경로> --allow-draft           # 초안도 가져오�
 
 ## 이 저장소에만 있는 파일
 
-- `public/_headers` : Cloudflare Pages 보안 헤더
+- `public/_headers` : Cloudflare 보안 헤더
+- `wrangler.jsonc` : Cloudflare 배포 설정 (`public/` 을 정적 사이트로 올림)
 - `public/app-ads.txt` : AdMob 게시자 ID 가 정해지면 아래 한 줄로 만듭니다. `pub-` 뒤는 AdMob 콘솔 > 설정의 게시자 ID 입니다.
 
   ```
   google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
   ```
 
-## Cloudflare Pages 게시
+## Cloudflare 게시
 
-1. 이 저장소를 GitHub 에 올린다.
-2. Cloudflare 대시보드 > Workers & Pages > Create > Pages > Connect to Git 에서 이 저장소를 고른다.
-3. 빌드 설정: Framework preset `None`, Build command 비움, Build output directory `public`.
-4. 배포 후 Custom domains 에서 `angmudosa.exiteam.app` 을 연결한다. `exiteam.app` 이 같은 Cloudflare 계정에 있으면 DNS 레코드는 자동으로 만들어진다.
-5. 로그아웃 상태의 모바일 브라우저에서 `/privacy.html`, `/terms.html`, `/support.html`, `/app-ads.txt` 가 HTTPS 로 열리는지 확인한다.
+저장소 루트의 `wrangler.jsonc` 가 `public/` 폴더를 정적 사이트로 올리도록 정해 둡니다. 빌드 단계는 없습니다.
 
-Cloudflare Pages 는 `/privacy.html` 을 `/privacy` 로 넘겨 줍니다. 앱이 `.html` 주소를 열어도 그대로 열립니다.
+1. Cloudflare 대시보드 > Workers & Pages > Create 에서 GitHub 저장소 가져오기를 고르고 **`aengmu-dosa-legal`** 을 선택한다
+   (앱 저장소 `aengmu-dosa` 가 아니다).
+2. 설정은 기본값 그대로 둔다. Build command 는 비우고, Deploy command 는 `npx wrangler deploy`.
+3. 배포가 끝나면 Settings > Domains & Routes 에서 Custom domain 으로 `angmudosa.exiteam.app` 을 추가한다.
+   `exiteam.app` 이 같은 Cloudflare 계정에 있으면 DNS 레코드와 인증서는 자동으로 만들어진다.
+4. 로그아웃 상태의 모바일 브라우저에서 `/privacy.html`, `/terms.html`, `/support.html`, `/app-ads.txt` 가 HTTPS 로 열리는지 확인한다.
+
+`wrangler.jsonc` 없이 배포하면 `npx wrangler deploy` 가 "Missing entry-point" 로 실패한다(2026-12-01 첫 배포에서 겪음).
+
+Cloudflare 는 `/privacy.html` 을 `/privacy` 로 넘겨 줍니다. 앱이 `.html` 주소를 열어도 그대로 열립니다.
 
 ## 게시한 뒤 맞춰야 하는 곳
 
